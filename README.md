@@ -70,3 +70,11 @@ npm run ios:open
 ```
 
 The native app uses the same authenticated player UI and backend as the web client, while Capacitor provides the mobile application container and native lifecycle.
+
+## Music and Third-Party Content
+
+This project does not claim ownership of music, sound recordings, artwork, or other third-party content that may be referenced, displayed, or made available through the application. Those works remain the property of their respective rights holders; including or accessing them through this project does not grant a license or permission to use them.
+
+Use only content that you own or are authorized to access and use. You are responsible for complying with applicable copyright laws, licenses, and service terms. Do not upload, download, reproduce, stream, or distribute copyrighted content without the necessary rights or permission.
+
+This notice is informational only and does not guarantee legal protection or replace legal advice.
