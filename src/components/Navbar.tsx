@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, startTransition } from 'react';
 import {
   Search, Bell, User, Settings, X, Radio, SlidersHorizontal,
 } from 'lucide-react';
@@ -45,15 +45,12 @@ export const Navbar: React.FC = () => {
     setLocalSearch(searchQuery);
   }, [searchQuery]);
 
-  // Debounce propagating local search changes to global search query
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      if (localSearch !== searchQuery) {
-        setSearchQuery(localSearch);
-      }
-    }, 250);
-    return () => clearTimeout(handler);
-  }, [localSearch, searchQuery, setSearchQuery]);
+  const handleSearchChange = (value: string) => {
+    setLocalSearch(value);
+    startTransition(() => {
+      setSearchQuery(value);
+    });
+  };
 
   const [activeDropdown, setActiveDropdown] = useState<'profile' | 'notifications' | 'settings' | null>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(() =>
@@ -316,7 +313,7 @@ export const Navbar: React.FC = () => {
             <input
               type="text"
               value={localSearch}
-              onChange={(e) => setLocalSearch(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="What do you want to listen to?"
               className="w-full rounded-md bg-white py-2.5 pl-10 pr-10 text-[14px] font-medium text-[#121212] placeholder-[#757575] focus:outline-none"
               autoFocus
@@ -376,7 +373,7 @@ export const Navbar: React.FC = () => {
               <input
                 type="text"
                 value={localSearch}
-                onChange={(e) => setLocalSearch(e.target.value)}
+                onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="What do you want to play?"
                 className="w-80 rounded-full border-2 border-transparent bg-[#242424] py-2 pl-10 pr-10 text-sm text-white placeholder-[#a7a7a7] transition-all focus:border-white focus:outline-none"
                 autoFocus

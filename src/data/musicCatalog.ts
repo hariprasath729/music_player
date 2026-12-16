@@ -64063,6 +64063,70 @@ const RAW_SONGS: RawSong[] = [
     "album": "Jilla",
     "duration": 267,
     "cover": "https://cdn.jsdelivr.net/gh/ritcv12345678-source/songs_list_1/covers/Yeppa-Mama-Treatu.jpg"
+  },
+  {
+    "id": 8086,
+    "title": "BAILA LENTO Slowed ",
+    "artist": "sma$her MCDALIVA",
+    "album": "Phonks",
+    "duration": 94,
+    "cover": "https://cdn.jsdelivr.net/gh/ritcv12345678-source/songs_list_1/covers/BAILA%20LENTO%20-%20Slowed%20-%20sma%24her.jpg"
+  },
+  {
+    "id": 8087,
+    "title": "LUZ ROJA Slowed",
+    "artist": "bxkq",
+    "album": "Phonks",
+    "duration": 122,
+    "cover": "https://cdn.jsdelivr.net/gh/ritcv12345678-source/songs_list_1/covers/LUZ%20ROJA%20-%20Slowed%20-%20bxkq.jpg"
+  },
+  {
+    "id": 8088,
+    "title": "MONTAGEM ALQUIMIA",
+    "artist": "h6itam",
+    "album": "Phonks",
+    "duration": 96,
+    "cover": "https://cdn.jsdelivr.net/gh/ritcv12345678-source/songs_list_1/covers/MONTAGEM%20ALQUIMIA%20-%20h6itam.jpg"
+  },
+  {
+    "id": 8089,
+    "title": "MONTAGEM PEGADOR ",
+    "artist": "Rubikdice",
+    "album": "Phonks",
+    "duration": 102,
+    "cover": "https://cdn.jsdelivr.net/gh/ritcv12345678-source/songs_list_1/covers/MONTAGEM%20PEGADOR%20-%20Rubikdice.jpg"
+  },
+  {
+    "id": 8090,
+    "title": "Odnogo (Slowed) ",
+    "artist": "DJ BRATT",
+    "album": "Phonks",
+    "duration": 167,
+    "cover": "https://cdn.jsdelivr.net/gh/ritcv12345678-source/songs_list_1/covers/Odnogo%20(Slowed)%20-%20DJ%20BRATT.jpg"
+  },
+  {
+    "id": 8091,
+    "title": "Pappara Pappara",
+    "artist": "Ananthu, Aalaap Raju & Priya Subramaniam",
+    "album": "Muthal Idam",
+    "duration": 280,
+    "cover": "https://cdn.jsdelivr.net/gh/ritcv12345678-source/songs_list_52@main/covers/Pappara-Pappara-MassTamilan.com.jpg"
+  },
+  {
+    "id": 8092,
+    "title": " Strah",
+    "artist": "QMIIR",
+    "album": "Phonks",
+    "duration": 181,
+    "cover": "https://cdn.jsdelivr.net/gh/ritcv12345678-source/songs_list_1/covers/QMIIR_-_Strah_(mp3.pm).jpg"
+  },
+  {
+    "id": 8093,
+    "title": "LOS VOLTAJE",
+    "artist": "Sayfalse Yb Wasg god Ariis ",
+    "album": "Phonks",
+    "duration": 99,
+    "cover": "https://cdn.jsdelivr.net/gh/ritcv12345678-source/songs_list_1/covers/Sayfalse_Yb_Wasg_ood_Ariis_-_LOS_VOLTAJE_(mp3.pm).jpg"
   }
 ]
 

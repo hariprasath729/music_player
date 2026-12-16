@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useDeferredValue } from 'react';
 import { Play, Heart, Plus } from 'lucide-react';
 import { usePlayer, isBgmOrScore } from '../../context/PlayerContext';
 import GlareHover from '../GlareHover';
@@ -17,8 +17,9 @@ export const SearchView: React.FC = () => {
     showToast,
   } = usePlayer();
 
-  const filteredTracks = searchTracks(TRACKS, searchQuery);
-  const filteredPlaylists = searchPlaylists(PLAYLISTS, searchQuery);
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+  const filteredTracks = searchTracks(TRACKS, deferredSearchQuery);
+  const filteredPlaylists = searchPlaylists(PLAYLISTS, deferredSearchQuery);
 
   const topResult = filteredTracks[0];
 
@@ -32,7 +33,7 @@ export const SearchView: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-5 px-4 py-2 pb-4 sm:gap-8 sm:px-6 sm:pb-8">
-      {searchQuery.trim() === '' ? (
+      {deferredSearchQuery.trim() === '' ? (
         /* ── BROWSE ALL ── */
         <div className="flex flex-col gap-4">
           <h2 className="text-lg font-bold text-white sm:text-2xl">Browse all</h2>
@@ -136,7 +137,7 @@ export const SearchView: React.FC = () => {
               );
             })}
             {filteredTracks.length === 0 && (
-              <p className="py-4 text-sm text-[#b3b3b3]">No results found for "{searchQuery}"</p>
+              <p className="py-4 text-sm text-[#b3b3b3]">No results found for "{deferredSearchQuery}"</p>
             )}
           </div>
 

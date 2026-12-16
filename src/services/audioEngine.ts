@@ -892,6 +892,16 @@ class AudioEngine {
     return false;
   }
 
+  public isReadyForPlayback(fileUrl?: string): boolean {
+    if (!this.media || !fileUrl) return false;
+    const normalizedUrl = this.normalizeAudioUrl(fileUrl);
+    return (
+      this.media.currentSrc === normalizedUrl &&
+      !this.media.ended &&
+      this.media.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA
+    );
+  }
+
   public getFrequencyData(): Uint8Array {
     if (!this.analyser) {
       return new Uint8Array(64);

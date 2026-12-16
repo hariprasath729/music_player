@@ -1006,10 +1006,20 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       };
 
       const resumeOnline = () => {
+        const existingUrl = _currentTrack.fileUrl;
+        if (existingUrl && audioEngine.isReadyForPlayback(existingUrl)) {
+          audioEngine.resume();
+          applySettings();
+          return;
+        }
+
+        loadingTrackIdRef.current = _currentTrack.id;
+        setIsLoadingTrack(true);
         streamService.getStreamUrl(_currentTrack.id)
           .then((streamUrl) => {
             _currentTrack.fileUrl = streamUrl;
             audioEngine.play(_currentTrack.duration, _currentTime, streamUrl);
+            armPlaybackStartMonitor(_currentTrack.id, false);
             applySettings();
           })
           .catch(() => {
@@ -1027,6 +1037,10 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
       const isDownloaded = _downloadedTracks.includes(_currentTrack.id);
       if (isDownloaded) {
+        if (!audioEngine.isReadyForPlayback(_currentTrack.fileUrl)) {
+          loadingTrackIdRef.current = _currentTrack.id;
+          setIsLoadingTrack(true);
+        }
         downloadService.isCached(_currentTrack.id).then(async (exists) => {
           if (!exists) {
             if (!navigator.onLine) {
@@ -1040,6 +1054,7 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
             const cachedUrl = await downloadService.getLocalUrl(_currentTrack.id);
             _currentTrack.fileUrl = cachedUrl;
             audioEngine.play(_currentTrack.duration, _currentTime, cachedUrl);
+            armPlaybackStartMonitor(_currentTrack.id, false);
             applySettings();
             setIsPlaying(true);
           }
@@ -1049,7 +1064,7 @@ export const PlayerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
       resumeOnline();
     }
-  }, [isLoadingTrack, skipFailedTrack]);
+  }, [armPlaybackStartMonitor, isLoadingTrack, skipFailedTrack]);
 
   const nextTrack = useCallback((force: boolean = false, fromTrackEnd: boolean = false) => {
     // ALWAYS read from refs, never from closed-over state.
